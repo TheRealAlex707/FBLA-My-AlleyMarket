@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}AllyMarket{% endblock %}
+
+{% block content %}
+<div class="about-wrapper">
+  <center>
+    <div class="card about-card">
+      <h1><strong>What is <span class="highlight">AllyMarket</span>?</strong></h1>
+
+      <p>
+        <strong>AllyMarket</strong> is an online platform, similar to Yelp or Facebook, that helps users connect with local businesses in their area. Our goal is to give small business owners the visibility they deserve while helping customers discover hidden gems in their community.
+      </p>
+
+      <p>
+        At AllyMarket, we believe local businesses are the <em>heart of our communities</em>. By providing a space for recognition, we empower these businesses to grow and thrive.
+      </p>
+
+      <p>
+        This project is currently in the prototype phase and is being developed as part of the <strong>FBLA Coding & Programming Competition</strong> by three dedicated high school students. We aim to add more features that enhance the user experience, making AllyMarket an essential tool for both business owners and customers.
+      </p>
+
+      <p class="signature">
+        <em>- Sincerely, the AllyMarket Team</em>
+      </p>
+
+      <h2><strong>Meet the Team</strong></h2>
+      <div class="team-container" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; text-align: center;">
+        <div class="team-member"> 
+          <img src="{{ url_for('static', filename='assets/customer.jpg') }}" alt="Customer" style="height: 250px; border-radius: 25%;">
+          <h3>Oyetunde Ajayi</h3>
+          <p>Lead Developer</p>
+        </div>
+        <div class="team-member">
+          <img src="{{ url_for('static', filename='assets/customer.jpg') }}" alt="Customer" style="height: 250px; border-radius: 25%;">
+          <h3>Dylan Carballo</h3>
+          <p>Backend & Database Specialist</p>
+        </div>
+        <div class="team-member">
+          <img src="{{ url_for('static', filename='assets/customer.jpg') }}" alt="Customer" style="height: 250px; border-radius: 25%;">
+          <h3>Alejandro Nunez</h3>
+          <p>Frontend Developer & UI Designer</p>
+        </div>
+      </div>
+  </center>
+</div>
+{% endblock %}

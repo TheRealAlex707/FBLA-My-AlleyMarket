@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Discover | AllyMarket{% endblock %}
+
+{% block content %}
+<div class="discover-wrapper">
+  <center>
+    <div class="biz-list">
+      <h1>Discover Local Businesses!</h1>
+
+      <!-- 🔍 Search Bar -->
+      <form method="GET" action="{{ url_for('views.home') }}" class="search-form">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search businesses..."
+          value="{{ search_query or '' }}"
+          class="search-input"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      {% if search_query %}
+        <p class="muted">Showing results for "<strong>{{ search_query }}</strong>"</p>
+      {% endif %}
+
+      {% if businesses and businesses|length > 0 %}
+      <div class="biz-grid">
+  {% for b in businesses %}
+  <a href="{{ url_for('views.business_page', biz_id=b.id) }}" class="biz-card-link">
+
+    <article class="card biz-card">
+
+      {% if b.image_file %}
+        <img
+          src="{{ url_for('static', filename='uploads/businesses/' + b.image_file) }}"
+          alt="{{ b.biz_name }}"
+          class="biz-image"
+        >
+      {% endif %}
+
+      <div class="biz-card-head">
+        <h4>{{ b.biz_name }}</h4>
+        <span class="badge">{{ b.category }}</span>
+      </div>
+
+      <p class="muted">{{ b.description }}</p>
+
+      {% if b.created_at %}
+        <div class="biz-card-foot">
+          Added {{ b.created_at.strftime('%b %d, %Y') }}
+        </div>
+      {% endif %}
+
+    </article>
+
+  </a>
+{% endfor %}
+</div>
+      {% else %}
+        <p class="muted">
+          {% if search_query %}
+            No businesses found matching "{{ search_query }}".
+          {% else %}
+            No businesses have been added yet.
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+  </center>
+</div>
+{% endblock %}

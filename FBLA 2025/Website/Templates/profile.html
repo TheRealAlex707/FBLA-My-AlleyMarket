@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}AllyMarket{% endblock %}
+
+{% block content %}
+<div class="profile-wrapper">
+  <div class="card profile-card">
+    <div class="profile-header">
+      <div class="profile-info">
+        <h2><strong>Welcome, {{ user.FirstName }} 👋</strong></h2>
+        <div class="profile-details">
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          <p><strong>Account Type:</strong> {{ user.user_type }}</p>
+
+          {% if not user.profile_image %}
+          <form method="POST" enctype="multipart/form-data" action="{{ url_for('views.profile') }}">
+            <label for="profile_image"><strong>Add Profile Picture</strong></label><br>
+            <input type="file" name="profile_image" accept="image/*" required>
+            <button type="submit" class="btn btn-primary" style="margin-top: 5px;">Upload</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if user.profile_image %}
+      <div class="profile-image-container">
+        <img
+          src="{{ url_for('static', filename='uploads/profiles/' + user.profile_image) }}"
+          alt="Profile Picture"
+          class="profile-image"
+        >
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if user.user_type == 'BusinessOwner' %}
+  {% if not businesses or businesses|length == 0 %}
+    <!-- Add Business Form -->
+    <div class="card add-business-card">
+      <h3>Add Your Business</h3>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-wrap">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" enctype="multipart/form-data" class="biz-form" action="{{ url_for('views.profile') }}" novalidate>
+    <input type="text" name="biz_name" placeholder="Business Name" required>
+    <textarea name="biz_desc" placeholder="Description" rows="4" required></textarea>
+
+    <div class="biz-category-group">
+        <label>Select a Business Category:</label>
+        <div class="category-options">
+            <input type="radio" id="food" name="biz_cat" value="Food & Beverage" required>
+            <label for="food" class="category-flair">Food & Beverage</label>
+
+            <input type="radio" id="retail" name="biz_cat" value="Retail">
+            <label for="retail" class="category-flair">Retail</label>
+
+            <input type="radio" id="services" name="biz_cat" value="Services">
+            <label for="services" class="category-flair">Services</label>
+
+            <input type="radio" id="health" name="biz_cat" value="Health & Wellness">
+            <label for="health" class="category-flair">Health & Wellness</label>
+
+            <input type="radio" id="arts" name="biz_cat" value="Arts & Crafts">
+            <label for="arts" class="category-flair">Arts & Crafts</label>
+        </div>
+    </div>
+
+    <!-- Contact info side by side -->
+    <div class="biz-contact-info" style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+            <label for="biz_phone"><strong>Phone</strong></label>
+            <input type="text" maxlength="10" name="biz_phone" id="biz_phone" placeholder="Phone" required>
+        </div>
+        <div style="flex: 1;">
+            <label for="biz_email"><strong>Email</strong></label>
+            <input type="email" name="biz_email" id="biz_email" placeholder="Email" required>
+        </div>
+    </div>
+
+    <!-- Location below -->
+    <div class="biz-location" style="margin-top: 10px;">
+        <label for="location"><strong>Location</strong></label>
+        <input type="text" name="location" id="location" placeholder="City, State or Address" required>
+    </div>
+
+    <!-- Website link (optional) -->
+    <div class="biz-website" style="margin-top: 10px;">
+        <label for="biz_site"><strong>Website (optional)</strong></label>
+        <input type="url" name="biz_site" id="biz_site" placeholder="https://example.com">
+    </div>
+
+    <!-- Business image upload -->
+    <div class="biz-image-upload" style="margin-top: 10px;">
+        <label for="biz_image"><strong>Add Business Image</strong></label>
+        <input type="file" name="biz_image" id="biz_image" accept="image/*">
+    </div>
+
+    <button class="btn btn-primary" type="submit" style="margin-top: 10px;">Add Business</button>
+</form>
+  {% else %}
+    <!-- Show Business -->
+    <div style="display: flex; justify-content: center; align-items: center"></div>
+    <div class="biz-list">
+      <h3>Your Business</h3>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-wrap">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <div class="biz-grid">
+        {% for b in businesses %}
+          <article class="card biz-card">
+  <div class="biz-card-content">
+    <div class="biz-info">
+      <div class="biz-card-head">
+        <h4>{{ b.biz_name }}</h4>
+        <span class="badge">{{ b.category }}</span>
+      </div>
+      <p class="muted">{{ b.description }}</p>
+
+      {% if b.created_at %}
+        <div class="biz-card-foot">
+          Added {{ b.created_at.strftime('%b %d, %Y') }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if b.image_file %}
+      <div class="biz-image-wrap">
+        <img src="{{ url_for('static', filename='uploads/businesses/' + b.image_file) }}"
+             alt="{{ b.biz_name }}"
+             class="biz-image">
+      </div>
+    {% endif %}
+  </div>
+</article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endif %}
+
+{% endblock %}
